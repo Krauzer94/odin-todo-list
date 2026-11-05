@@ -1,4 +1,4 @@
-import { Project } from "./projects";
+import { Project } from "./projects.js";
 import { Task } from "./tasks.js";
 
 const STORAGE_KEY = "odin_todo_projects_v1.0";
