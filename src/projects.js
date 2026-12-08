@@ -103,7 +103,7 @@ class ProjectManager {
         this.#currentIndex = this.#projects.length - 1;
       }
       this.save();
-      return false;
+      return true;
     }
     return false;
   }
