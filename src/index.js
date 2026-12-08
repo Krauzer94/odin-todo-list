@@ -1,15 +1,19 @@
 import "./style.css";
 
 import { ProjectManager } from "./projects.js";
-import { loadCreatedTasks } from "./tasks.js";
+import { loadCreatedTasks, renderTasks } from "./tasks.js";
 import { initProjectModal, renderProjectsList } from "./projects-dom.js";
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Render sidebar projects on load
+  renderProjectsList(renderTasks);
+
   // Initialize project modal logic
   initProjectModal({
     onSubmit: (title) => {
       ProjectManager.addProject(title);
-      renderProjectsList();
+      renderProjectsList(renderTasks);
+      renderTasks();
     },
   });
 
