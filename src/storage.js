@@ -8,7 +8,7 @@ function saveStorage(projects) {
   try {
     const serializedData = JSON.stringify(projects);
     localStorage.setItem(STORAGE_KEY, serializedData);
-  } catch {
+  } catch (error) {
     console.error("Failed to save to localStorage:", error);
   }
 }
@@ -32,8 +32,7 @@ function loadStorage() {
           taskData.title,
           taskData.description,
           taskData.dueDate,
-          taskData,
-          priority,
+          taskData.priority,
         );
         task.isComplete = taskData.isComplete ?? false;
         return task;
