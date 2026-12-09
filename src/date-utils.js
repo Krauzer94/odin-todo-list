@@ -6,3 +6,13 @@ function parseDueDate(dueDateStr) {
     const parsed = parseISO(String(dueDateStr));
     return isValid(parsed) ? parsed : null;
 }
+
+// Return a human readable date label
+function formatDueDate(dueDateStr) {
+    const date = parseDueDate(dueDateStr);
+    if (!date) return "No due date";
+
+    // Either today or the specified date
+    if (isToday(date)) return "Today";
+    return format(date, "MMM d, yyyy")
+}
