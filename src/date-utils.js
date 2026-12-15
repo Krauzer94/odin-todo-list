@@ -16,3 +16,15 @@ function formatDueDate(dueDateStr) {
     if (isToday(date)) return "Today";
     return format(date, "MMM d, yyyy")
 }
+
+// Check if task is overdue
+// (before start of today, and not already complete)
+function isTaskOverdue(dueDateStr, isComplete = false) {
+    if (isComplete) return false;
+    const date = parseDueDate(dueDateStr);
+    if (!date || isToday(date)) return false;
+
+    return isPast(startOfDay(date));
+}
+
+export { formatDueDate, isTaskOverdue };
