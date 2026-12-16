@@ -61,3 +61,8 @@ footer {
   font-weight: bold;
   background-color: #e0e0e0;
 }
+
+/* Task overdue visual highlight */
+.task-overdue {
+  border-left: 4px solid #d93829;
+}
