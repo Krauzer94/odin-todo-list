@@ -43,7 +43,7 @@ class TaskManager {
       updatedData.title,
       updatedData.description,
       updatedData.dueDate,
-      updatedData.priority
+      updatedData.priority,
     );
     ProjectManager.currentProject.updateTask(index, updatedTask);
   }
@@ -160,7 +160,7 @@ function loadCreatedTasks() {
           task.title,
           task.description,
           task.dueDate,
-          task.priority
+          task.priority,
         );
       }
       renderTasks();
@@ -168,9 +168,4 @@ function loadCreatedTasks() {
   });
 }
 
-export {
-  Task,
-  TaskManager,
-  loadCreatedTasks,
-  renderTasks
-};
+export { Task, TaskManager, loadCreatedTasks, renderTasks };
