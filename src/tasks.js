@@ -7,7 +7,6 @@ import {
   initTaskDetailsModal,
   showTaskDetailsModal,
 } from "./tasks-dom.js";
-import { format } from "date-fns";
 
 // Main Constructor Class module
 class Task {
