@@ -1,4 +1,5 @@
 import { ProjectManager } from "./projects.js";
+import { formatDueDate, isTaskOverdue } from "./date-utils.js";
 import {
   initAddTaskModal,
   showAddTaskModal,
@@ -6,6 +7,7 @@ import {
   initTaskDetailsModal,
   showTaskDetailsModal,
 } from "./tasks-dom.js";
+import { format } from "date-fns";
 
 // Main Constructor Class module
 class Task {
@@ -18,7 +20,7 @@ class Task {
   }
 
   // Instance Method to toggle task completion status
-  toggleComplete(){
+  toggleComplete() {
     this.isComplete = !this.isComplete;
   }
 }
@@ -80,10 +82,16 @@ function renderTasks() {
   const taskList = document.createElement("ul");
   TaskManager.allTasks.forEach((task, index) => {
     const listItem = document.createElement("li");
+    const overdue = isTaskOverdue(task.dueDate, task.isComplete);
+    if (overdue) {
+      listItem.classList.add("task-overdue");
+    }
 
-    // Task details string
+    // Formatted task details string
+    const formattedDate = formatDueDate(task.dueDate);
+    const dueDateLabel = overdue ? `${formattedDate} (Overdue)` : formattedDate;
     const taskDetails = document.createElement("span");
-    taskDetails.textContent = `${task.title} | ${task.description} | ${task.dueDate} | ${task.priority}`;
+    taskDetails.textContent = `${task.title} | ${task.description} | ${dueDateLabel} | ${task.priority}`;
 
     // Edit button operation
     const editButton = document.createElement("button");
